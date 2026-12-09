@@ -26,11 +26,11 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.deepPartial = deepPartial;
 const visit_js_1 = require("../core/visit.cjs");
 const schemas = __importStar(require("./schemas.cjs"));
-/** See `classic/deep-partial.ts`. Mini variant uses `mini.partial(...)`. */
+/** Returns a copy of the schema with every nested object's properties made optional. */
 function deepPartial(schema) {
     return (0, visit_js_1.visit)(schema, {
-        object: (s) => schemas.partial(s),
-        // See `classic/deep-partial.ts`.
+        object: (s) => s.partial(),
+        // Every partialed option now admits `undefined`, which the constructor rejects as a duplicate.
         union: (s) => {
             const def = s._zod.def;
             return def.discriminator === undefined ? s : schemas.union(def.options);

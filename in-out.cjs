@@ -28,22 +28,22 @@ exports.output = output;
 const util_js_1 = require("../core/util.cjs");
 const visit_js_1 = require("../core/visit.cjs");
 const schemas = __importStar(require("./schemas.cjs"));
-/** See `classic/in-out.ts`. */
+/** Appends a pipe's own checks to the side that replaces it, mirroring how `.check()` clones. */
 function withChecks(side, checks) {
     if (!checks?.length)
         return side;
     const def = side._zod.def;
     return (0, util_js_1.clone)(side, (0, util_js_1.mergeDefs)(def, { checks: [...(def.checks ?? []), ...checks] }), { parent: true });
 }
-/** See `classic/in-out.ts`. */
+/** The out side, carrying the pipe's own checks: those run against the decoded value, which is what `out` produces. */
 function outSide(def) {
     return withChecks(def.out, def.checks);
 }
-/** See `classic/in-out.ts`. */
+/** The in side. `z.preprocess` pipes a transform into a schema, and a bare transform validates nothing, so the schema it feeds is the real input side — the resolution `toJSONSchema` already makes for this case. */
 function inSide(def) {
     return def.in._zod.traits.has("$ZodTransform") ? outSide(def) : def.in;
 }
-/** See `classic/in-out.ts`. */
+/** Returns a copy of the schema with every pipe replaced by its input side. A codec's checks are dropped: they constrain the decoded value the input side never produces. */
 function input(schema) {
     return (0, visit_js_1.visit)(schema, {
         pipe: (s) => inSide(s._zod.def),
@@ -53,7 +53,7 @@ function input(schema) {
         catch: (s, rewritten) => (rewritten ? s._zod.def.innerType : s),
     });
 }
-/** See `classic/in-out.ts`. */
+/** Returns a copy of the schema with every pipe replaced by its output side, carrying over the pipe's own checks. */
 function output(schema) {
     return (0, visit_js_1.visit)(schema, {
         pipe: (s) => outSide(s._zod.def),

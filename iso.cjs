@@ -23,44 +23,29 @@ var __importStar = (this && this.__importStar) || function (mod) {
     return result;
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.ZodMiniISODuration = exports.ZodMiniISOTime = exports.ZodMiniISODate = exports.ZodMiniISODateTime = void 0;
+exports.ZodISOTime = exports.ZodISODuration = exports.ZodISODateTime = exports.ZodISODate = void 0;
 exports.datetime = datetime;
 exports.date = date;
 exports.time = time;
 exports.duration = duration;
 const core = __importStar(require("../core/index.cjs"));
-const schemas = __importStar(require("./schemas.cjs"));
-exports.ZodMiniISODateTime = core.$constructor("ZodMiniISODateTime", (inst, def) => {
-    core.$ZodISODateTime.init(inst, def);
-    schemas.ZodMiniStringFormat.init(inst, def);
-});
-// @__NO_SIDE_EFFECTS__
+const schemas_js_1 = require("./schemas.cjs");
+var schemas_js_2 = require("./schemas.cjs");
+Object.defineProperty(exports, "ZodISODate", { enumerable: true, get: function () { return schemas_js_2.ZodISODate; } });
+Object.defineProperty(exports, "ZodISODateTime", { enumerable: true, get: function () { return schemas_js_2.ZodISODateTime; } });
+Object.defineProperty(exports, "ZodISODuration", { enumerable: true, get: function () { return schemas_js_2.ZodISODuration; } });
+Object.defineProperty(exports, "ZodISOTime", { enumerable: true, get: function () { return schemas_js_2.ZodISOTime; } });
 function datetime(params) {
-    return core._isoDateTime(exports.ZodMiniISODateTime, params);
+    return core._isoDateTime(schemas_js_1.ZodISODateTime, params);
 }
-exports.ZodMiniISODate = core.$constructor("ZodMiniISODate", (inst, def) => {
-    core.$ZodISODate.init(inst, def);
-    schemas.ZodMiniStringFormat.init(inst, def);
-});
-// @__NO_SIDE_EFFECTS__
 function date(params) {
-    return core._isoDate(exports.ZodMiniISODate, params);
+    return core._isoDate(schemas_js_1.ZodISODate, params);
 }
-exports.ZodMiniISOTime = core.$constructor("ZodMiniISOTime", (inst, def) => {
-    core.$ZodISOTime.init(inst, def);
-    schemas.ZodMiniStringFormat.init(inst, def);
-});
-// @__NO_SIDE_EFFECTS__
 function time(params) {
-    return core._isoTime(exports.ZodMiniISOTime, params);
+    return core._isoTime(schemas_js_1.ZodISOTime, params);
 }
-exports.ZodMiniISODuration = core.$constructor("ZodMiniISODuration", (inst, def) => {
-    core.$ZodISODuration.init(inst, def);
-    schemas.ZodMiniStringFormat.init(inst, def);
-});
-// @__NO_SIDE_EFFECTS__
 function duration(params) {
-    return core._isoDuration(exports.ZodMiniISODuration, params);
+    return core._isoDuration(schemas_js_1.ZodISODuration, params);
 }
 
 // seal-cjs-exports
